@@ -1,0 +1,42 @@
+/* Estilos de la página para instalar el Revisor Kira (index.html) */
+body {
+    font: 15px/1.5 system-ui, sans-serif;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 16px;
+    color: #1d1b18;
+    background: #f6f5f2
+}
+
+a.bm {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #5b3fd0;
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: grab
+}
+
+li {
+    margin-bottom: 8px
+}
+
+.ver {
+    display: inline-block;
+    background: #e3f4ea;
+    color: #1f7a4d;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.box {
+    background: #fff;
+    border: 1px solid #e3e0d8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 16px 0
+}
