@@ -1,4 +1,4 @@
-/* Revisor de CE · Kira  — versión 1.28.2
+/* Revisor de CE · Kira  — versión 1.28.3
    Úsalo estando en app.kira-learning.com: como marcador o pegándolo en la Consola (F12).
    Toma tu sesión automáticamente; no hace falta copiar ningún token.
    Revisar = solo lectura. Asignar (todo, por escuela o por clase) = siempre pide confirmación.
@@ -12,11 +12,9 @@
   if (!/kira-learning\.com$/.test(location.hostname)) { alert('Abre primero app.kira-learning.com y vuelve a ejecutar el Revisor.'); return; }
   const old = document.getElementById('kira-revisor-host'); if (old) old.remove();
   if (window.__kiraRevisorAbort) { try { window.__kiraRevisorAbort.abort(); } catch (e) {} }
-  // De dónde se cargó este código (marcador de Netlify) para poder recargar la última versión
-  // "Refrescar" siempre trae la última versión publicada en Netlify (aunque el marcador tenga el código completo)
-  const NETLIFY_SRC = 'https://revisor-kira.netlify.app/kira_revisor.js';
-  const GITHUB_SRC = 'https://gerardozelaya97.github.io/kiracontenido/kira_revisor.js'; // GitHub Pages (además de Netlify)
-  const SELF_SRC = (document.currentScript && document.currentScript.src) || window.__kiraRevisorSrc || GITHUB_SRC;
+  // «Refrescar» siempre trae la última versión publicada en GitHub Pages (aunque el marcador tenga el código completo)
+  const GITHUB_SRC = 'https://gerardozelaya97.github.io/kiracontenido/kira_revisor.js';
+  const SELF_SRC = GITHUB_SRC;
   if (SELF_SRC) window.__kiraRevisorSrc = SELF_SRC;
 
   // ---------- Velocidad de Kira ----------
@@ -943,7 +941,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
 </style>
 <div class="back"></div>
 <div class="win">
-  <div class="top"><h1>Revisor de centros escolares <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.2</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
+  <div class="top"><h1>Revisor de centros escolares <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.3</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
   <div id="slowbar" class="hidden" style="background:#fdf0d9;color:#9a5b00;border-bottom:1px solid #f0d9a8;padding:9px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline"><b style="white-space:nowrap">⚠ Kira está lento.</b><span>Puede que estemos presentando retraso en Revisor de centros escolares.</span><span id="slowinfo" class="hint" style="margin:0;flex-basis:100%"></span></div>
   <div class="dlgback hidden" id="orgdlg"><div class="dlg" style="max-width:min(1100px,96vw);width:100%"><h3>Códigos que aparecen en varias escuelas</h3><div class="c" id="orgdlgC" style="max-height:65vh;overflow:auto"></div><div class="f"><button id="orgdlgX" class="p">Cerrar</button></div></div></div>
   <div class="dlgback hidden" id="dlg"><div class="dlg"><h3 id="dlgT">Confirmar asignación</h3><div class="c" id="dlgC"></div><div class="f" id="dlgF"></div></div></div>
@@ -1239,8 +1237,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
       window.__kiraRevisorPrev = state;
       const s = document.createElement('script'); s.charset = 'utf-8';
       s.src = SELF_SRC.replace(/([?&])v=\d+/, '$1v=' + Date.now()) + (/[?&]v=/.test(SELF_SRC) ? '' : (SELF_SRC.includes('?') ? '&' : '?') + 'v=' + Date.now());
-      // Si no carga de donde vino, se intenta el otro sitio (GitHub ⇄ Netlify) y, si tampoco, se reabre esta misma versión
-      s.onerror = () => { const alt = /github\.io/.test(SELF_SRC) ? NETLIFY_SRC : GITHUB_SRC, s2 = document.createElement('script'); s2.charset = 'utf-8'; s2.src = alt + '?v=' + Date.now(); s2.onload = () => { window.__kiraRevisorSrc = alt; }; s2.onerror = () => window.__kiraRevisorMain(state); document.head.appendChild(s2); };
+      s.onerror = () => window.__kiraRevisorMain(state); // si GitHub no responde, se reabre esta misma versión
       document.head.appendChild(s);
     } else window.__kiraRevisorMain(state);
   };
