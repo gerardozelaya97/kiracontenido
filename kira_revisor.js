@@ -1,4 +1,4 @@
-/* Revisor de CE · Kira  — versión 1.28.8
+/* Revisor de CE · Kira  — versión 1.28.11
    Úsalo estando en app.kira-learning.com: como marcador o pegándolo en la Consola (F12).
    Toma tu sesión automáticamente; no hace falta copiar ningún token.
    Revisar = solo lectura. Asignar (todo, por escuela o por clase) = siempre pide confirmación.
@@ -941,8 +941,8 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
 </style>
 <div class="back"></div>
 <div class="win">
-  <div class="top"><h1>Revisor de centros escolares <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.8</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
-  <div id="slowbar" class="hidden" style="background:#fdf0d9;color:#9a5b00;border-bottom:1px solid #f0d9a8;padding:9px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline"><b style="white-space:nowrap">⚠ Kira está lento.</b><span>Puede que estemos presentando retraso en Revisor de centros escolares.</span><span id="slowinfo" class="hint" style="margin:0;flex-basis:100%"></span></div>
+  <div class="top"><h1>Revisor Kira Contenido <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.11</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
+  <div id="slowbar" class="hidden" style="background:#fdf0d9;color:#9a5b00;border-bottom:1px solid #f0d9a8;padding:9px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline"><b style="white-space:nowrap">⚠ Kira está lento.</b><span>Puede que estemos presentando retraso en Revisor Kira Contenido.</span><span id="slowinfo" class="hint" style="margin:0;flex-basis:100%"></span></div>
   <div class="dlgback hidden" id="orgdlg"><div class="dlg" style="max-width:min(1100px,96vw);width:100%"><h3>Códigos que aparecen en varias escuelas</h3><div class="c" id="orgdlgC" style="max-height:65vh;overflow:auto"></div><div class="f"><button id="orgdlgX" class="p">Cerrar</button></div></div></div>
   <div class="dlgback hidden" id="dlg"><div class="dlg"><h3 id="dlgT">Confirmar asignación</h3><div class="c" id="dlgC"></div><div class="f" id="dlgF"></div></div></div>
   <div class="body">
@@ -3450,19 +3450,24 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
   // (Ya no se usan: el bachillerato de F1 y MG recibe el contenido de F2)
   const SIM_F1BACH = ["Lenguaje Grado 10 F1", "Lenguaje Grado 11 F1", "Matemáticas Grado 10 F1", "Matemáticas Grado 11 F1", "Refuerzo Lenguaje Grado 10 F1", "Refuerzo Lenguaje Grado 11 F1", "Refuerzo Matemáticas Grado 10 F1", "Refuerzo Matemáticas Grado 11 F1"];
   const SIM_F3 = ["Matemáticas Grado 3 F3", "Refuerzo Lenguaje Grado 3 F3", "Matemáticas Grado 4 F3", "Refuerzo Matemáticas Grado 4 F3", "Lenguaje Grado 5 F3", "Matemáticas Grado 5 F3", "Refuerzo Lenguaje Grado 5 F3", "Refuerzo Matemáticas Grado 5 F3", "Lenguaje Grado 6 F3", "Matemáticas Grado 6 F3", "Refuerzo Lenguaje Grado 6 F3", "Lenguaje Grado 7 F3", "Matemáticas Grado 7 F3", "Refuerzo Lenguaje Grado 7 F3", "Lenguaje Grado 8 F3", "Matemáticas Grado 8 F3", "Refuerzo Lenguaje Grado 8 F3", "Refuerzo Matemáticas Grado 8 F3", "Lenguaje Grado 9 F3", "Matemáticas Grado 9 F3", "Lenguaje Grado 10 F3", "Refuerzo Lenguaje Grado 10 F3", "Lenguaje Grado 11 F3", "Matemáticas Grado 11 F3", "Lenguaje Grado 3 F3", "Lenguaje Grado 4 F3", "Matemáticas Grado 10 F3", "Refuerzo Lenguaje Grado 4 F3", "Refuerzo Lenguaje Grado 9 F3", "Refuerzo Lenguaje Grado 11 F3", "Refuerzo Matemáticas Grado 3 F3", "Refuerzo Matemáticas Grado 6 F3", "Refuerzo Matemáticas Grado 7 F3", "Refuerzo Matemáticas Grado 9 F3", "Refuerzo Matemáticas Grado 10 F3", "Refuerzo Matemáticas Grado 11 F3"];
-  const SIM_OFICIAL = [...SIM_F3, "Ciencias Grado 2 F2, F3", "Lenguaje Grado 2 F1, F2, F3", "Matemáticas Grado 2 F1, F2, F3", "Refuerzo Lenguaje Grado 2 F1, F2, F3", "Refuerzo Matemáticas Grado 2 F1, F2, F3", "Desarrollo del Pensamiento - Contexto lector Grados 6-7 F2 y F3", "Desarrollo del Pensamiento - Contexto matemático Grados 6-7 F2 y F3", "Desarrollo del Pensamiento - Contexto lector Grados 8-9 F2 y F3", "Desarrollo del Pensamiento - Contexto matemático Grados 8-9 F2 y F3", "Remediación Lectura Grados 3-5 F1, F2 y F3", "Remediación Lectura Grados 6-9 F1, F2 y F3", "Remediación Lectura Grados 10-11 F1, F2 y F3", "Remediación Matemáticas Grados 3-5 F1, F2 y F3", "Remediación Matemáticas Grados 6-9 F1, F2 y F3", "Remediación Matemáticas Grados 10-11 F1, F2 y F3", "Lenguaje Grado 3 F2", "Matemáticas Grado 3 F2", "Refuerzo Lenguaje Grado 3 F2", "Refuerzo Matemáticas Grado 3 F2", "Lenguaje Grado 4 F2", "Matemáticas Grado 4 F2", "Refuerzo Lenguaje Grado 4 F2", "Refuerzo Matemáticas Grado 4 F2", "Lenguaje Grado 5 F2", "Matemáticas Grado 5 F2", "Refuerzo Lenguaje Grado 5 F2", "Refuerzo Matemáticas Grado 5 F2", "Lenguaje Grado 6 F2", "Matemáticas Grado 6 F2", "Refuerzo Lenguaje Grado 6 F2", "Refuerzo Matemáticas Grado 6 F2", "Lenguaje Grado 7 F2", "Matemáticas Grado 7 F2", "Refuerzo Lenguaje Grado 7 F2", "Refuerzo Matemáticas Grado 7 F2", "Lenguaje Grado 8 F2", "Matemáticas Grado 8 F2", "Refuerzo Lenguaje Grado 8 F2", "Refuerzo Matemáticas Grado 8 F2", "Lenguaje Grado 9 F2", "Matemáticas Grado 9 F2", "Refuerzo Lenguaje Grado 9 F2", "Refuerzo Matemáticas Grado 9 F2", "Lenguaje Grado 10 F2", "Matemáticas Grado 10 F2", "Refuerzo Lenguaje Grado 10 F2", "Refuerzo Matemáticas Grado 10 F2", "Lenguaje Grado 11 F2", "Matemáticas Grado 11 F2", "Refuerzo Lenguaje Grado 11 F2", "Refuerzo Matemáticas Grado 11 F2", "Ciencias Grado 3 F2, F3", "Ciencias Grado 4 F2, F3", "Ciencias Grado 5 F2, F3", "Ciencias Grado 6 F2, F3", "Ciencias Grado 7 F2, F3", "Ciencias Grado 8 F2, F3", "Ciencias Grado 9 F2, F3", "Química Grado 10 F2, F3", "Física Grado 10 F2, F3", "Biología Grado 10 F2, F3", "Química Grado 11 F2, F3", "Física Grado 11 F2, F3", "Biología Grado 11 F2, F3"];
-  const SIM_OFN = new Set(SIM_OFICIAL.map(t => norm(t)));
+  // Multigrado (2.º a 9.º): cursos «… MG» (V2). Bachillerato de MG usa los de F2
+  const SIM_MG = ["Lenguaje Grado 2 MG", "Matemáticas Grado 2 MG", "Refuerzo Lenguaje Grado 2 MG", "Refuerzo Matemáticas Grado 2 MG", "Remediación Lectura Grados 3-5 MG", "Remediación Lectura Grados 6-9 MG", "Remediación Matemáticas Grados 3-5 MG", "Remediación Matemáticas Grados 6-9 MG"];
+  // IA (Ciencias y tecnología) por bloque de grados
+  const SIM_IA = ["Ciencias y tecnología - IA 2-3 F2 y F3", "Ciencias y tecnología - IA 4-6 F2 y F3", "Ciencias y tecnología - IA 7-9 F2 y F3", "Ciencias y tecnología - IA 10-11 F2 y F3"];
+  const SIM_OFICIAL = [...SIM_IA, ...SIM_MG, ...SIM_F3, "Ciencias Grado 2 F2, F3", "Lenguaje Grado 2 F1, F2, F3", "Matemáticas Grado 2 F1, F2, F3", "Refuerzo Lenguaje Grado 2 F1, F2, F3", "Refuerzo Matemáticas Grado 2 F1, F2, F3", "Desarrollo del Pensamiento - Contexto lector Grados 6-7 F2 y F3", "Desarrollo del Pensamiento - Contexto matemático Grados 6-7 F2 y F3", "Desarrollo del Pensamiento - Contexto lector Grados 8-9 F2 y F3", "Desarrollo del Pensamiento - Contexto matemático Grados 8-9 F2 y F3", "Remediación Lectura Grados 3-5 F1, F2 y F3", "Remediación Lectura Grados 6-9 F1, F2 y F3", "Remediación Lectura Grados 10-11 F1, F2 y F3", "Remediación Matemáticas Grados 3-5 F1, F2 y F3", "Remediación Matemáticas Grados 6-9 F1, F2 y F3", "Remediación Matemáticas Grados 10-11 F1, F2 y F3", "Lenguaje Grado 3 F2", "Matemáticas Grado 3 F2", "Refuerzo Lenguaje Grado 3 F2", "Refuerzo Matemáticas Grado 3 F2", "Lenguaje Grado 4 F2", "Matemáticas Grado 4 F2", "Refuerzo Lenguaje Grado 4 F2", "Refuerzo Matemáticas Grado 4 F2", "Lenguaje Grado 5 F2", "Matemáticas Grado 5 F2", "Refuerzo Lenguaje Grado 5 F2", "Refuerzo Matemáticas Grado 5 F2", "Lenguaje Grado 6 F2", "Matemáticas Grado 6 F2", "Refuerzo Lenguaje Grado 6 F2", "Refuerzo Matemáticas Grado 6 F2", "Lenguaje Grado 7 F2", "Matemáticas Grado 7 F2", "Refuerzo Lenguaje Grado 7 F2", "Refuerzo Matemáticas Grado 7 F2", "Lenguaje Grado 8 F2", "Matemáticas Grado 8 F2", "Refuerzo Lenguaje Grado 8 F2", "Refuerzo Matemáticas Grado 8 F2", "Lenguaje Grado 9 F2", "Matemáticas Grado 9 F2", "Refuerzo Lenguaje Grado 9 F2", "Refuerzo Matemáticas Grado 9 F2", "Lenguaje Grado 10 F2", "Matemáticas Grado 10 F2", "Refuerzo Lenguaje Grado 10 F2", "Refuerzo Matemáticas Grado 10 F2", "Lenguaje Grado 11 F2", "Matemáticas Grado 11 F2", "Refuerzo Lenguaje Grado 11 F2", "Refuerzo Matemáticas Grado 11 F2", "Ciencias Grado 3 F2, F3", "Ciencias Grado 4 F2, F3", "Ciencias Grado 5 F2, F3", "Ciencias Grado 6 F2, F3", "Ciencias Grado 7 F2, F3", "Ciencias Grado 8 F2, F3", "Ciencias Grado 9 F2, F3", "Química Grado 10 F2, F3", "Física Grado 10 F2, F3", "Biología Grado 10 F2, F3", "Química Grado 11 F2, F3", "Física Grado 11 F2, F3", "Biología Grado 11 F2, F3"];
+  const simNk = t => norm(t).replace(/[–—]/g, '-'); // compara nombres sin importar el tipo de guion
+  const SIM_OFN = new Set(SIM_OFICIAL.map(t => simNk(t)));
   const SIM_OFCAT = new WeakMap();
   // Respaldo temporal: si el nombre oficial todavía no existe en Kira, se usa este curso (con las mismas reglas que el oficial)
   const SIM_RESPALDO = { 'Lenguaje Grado 3 F2': 'Lenguaje Grado 3', 'Matemáticas Grado 4 F2': 'Matemáticas Grado 4', 'Lenguaje Grado 5 F2': 'Lenguaje Grado 5', 'Matemáticas Grado 5 F2': 'Matemáticas Grado 5', 'Refuerzo Lenguaje Grado 5 F2': 'Refuerzo Lenguaje Grado 5', 'Refuerzo Matemáticas Grado 7 F2': 'Refuerzo Matemáticas Grado 7', 'Lenguaje Grado 8 F2': 'Lenguaje Grado 8', 'Matemáticas Grado 3 F2': 'Matemáticas Grado 3', 'Refuerzo Matemáticas Grado 3 F2': 'Refuerzo Matemáticas Grado 3', 'Refuerzo Matemáticas Grado 4 F2': 'Refuerzo Matemáticas Grado 4', 'Refuerzo Matemáticas Grado 5 F2': 'Refuerzo Matemáticas Grado 5', 'Matemáticas Grado 10 F2': 'Matemáticas Grado 10', 'Lenguaje Grado 11 F2': 'Lenguaje Grado 11', 'Refuerzo Lenguaje Grado 11 F2': 'Refuerzo Lenguaje Grado 11' };
   // Respaldo automático: el mismo nombre SIN la fase al final (ej. «Matemáticas Grado 6 F2» → «Matemáticas Grado 6»)
   const simSinFase = t => String(t).replace(/\s+F[123](?:\s*(?:,|y)\s*F[123])*\s*$/i, '').trim();
-  const simRespaldoDe = of => SIM_F1BACH.includes(of) ? '' : SIM_RESPALDO[of] || (simSinFase(of) !== of ? simSinFase(of) : '');
-  const simOficialCat = cat => { let v = SIM_OFCAT.get(cat); if (!v) { v = cat.filter(x => SIM_OFN.has(norm(x.title)));
-      const have = new Set(v.map(x => norm(x.title)));
-      for (const of of SIM_OFICIAL) { const rs = simRespaldoDe(of); if (!rs || have.has(norm(of))) continue; const r = cat.find(x => norm(x.title) === norm(rs)); if (r) v.push({ ...r, _t: norm(of), aliasOf: of }); } // se busca como el oficial (F2) pero se asigna el de respaldo
+  const simRespaldoDe = of => SIM_F1BACH.includes(of) || /\bMG$/.test(of) ? '' : SIM_RESPALDO[of] || (simSinFase(of) !== of ? simSinFase(of) : '');
+  const simOficialCat = cat => { let v = SIM_OFCAT.get(cat); if (!v) { v = cat.filter(x => SIM_OFN.has(simNk(x.title)));
+      const have = new Set(v.map(x => simNk(x.title)));
+      for (const of of SIM_OFICIAL) { const rs = simRespaldoDe(of); if (!rs || have.has(simNk(of))) continue; const r = cat.find(x => simNk(x.title) === simNk(rs)); if (r) v.push({ ...r, _t: simNk(of), aliasOf: of }); } // se busca como el oficial (F2) pero se asigna el de respaldo
       SIM_OFCAT.set(cat, v); } return v; };
-  const simOficialFaltan = cat => { const have = new Set(cat.map(x => norm(x.title))); return SIM_OFICIAL.filter(t => !have.has(norm(t))); };
+  const simOficialFaltan = cat => { const have = new Set(cat.map(x => simNk(x.title))); return SIM_OFICIAL.filter(t => !have.has(simNk(t))); };
   function simPickCourses(catAll, p, suf, fase) {
     const cat = simOficialCat(catAll);
     let M = SIM_PICKM.get(cat); if (!M) { M = new Map(); SIM_PICKM.set(cat, M); }
@@ -3477,12 +3482,9 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
     const pick = (label, test, block) => ({ label, ...(g ? simDocPick(cat, test, g, F, block) : { course: null, cands: [], nd: true }) });
     const lowTxt = F === 'MG' ? 'Multigrado' : 'Fase 1';
     // Sin fase conocida no se puede aplicar la regla 2027: no se asigna nada (la escuela no está en la hoja y la línea no trae -F1/-F2/-F3/-MG)
-    // Multigrado: por ahora no se asigna nada (queda vacío con «Aún no disponible»)
-    // Excepción: 2.º grado tiene el mismo currículo en todas las fases (incluida Multigrado): L/M y sus Refuerzos reciben el curso «… Grado 2 F1, F2, F3»
     // Bachillerato (10.º y 11.º) de Fase 1 y de Multigrado: recibe el contenido de F2 en todas las modalidades y materias
     if ((F === 'F1' || F === 'MG') && n >= 10) return simPickCourses0(cat, p, suf, 'F2');
-    // 2.º grado de Multigrado usa sus propios cursos (V2/MG), que aún no existen: queda «Multigrado: aún no disponible»
-    if (F === 'MG') return [{ label: '', course: null, cands: [], nd: true, ndTxt: 'Multigrado: aún no disponible' }];
+    // Multigrado (2.º a 9.º): 2.º lleva L/M y Refuerzo «… Grado 2 MG»; de 3.º a 9.º solo Remediación «… MG» (V2); lo demás no se asigna
     if (!/^(F[123]|MG)$/.test(F)) return NA('No se sabe la fase del CE (no está en la hoja de fases y la línea no trae -F1, -F2, -F3 o -MG)');
     // Refuerzo y Remediación solo existen para Lenguaje y Matemáticas
     if (/refuerzo|remedia/.test(tipo) && !subjRe) return NA(`${/refuerzo/.test(tipo) ? 'Refuerzo' : 'Remediación'} solo existe para Lenguaje y Matemáticas (no para ${sk === 'Pensamiento' ? 'Desarrollo del Pensamiento' : sk || p.asig})`);
@@ -3493,7 +3495,6 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
     }
     if (/remedia/.test(tipo)) {
       if (g && n < 3) return NA('Remediación es de 3.º a 11.º');
-      if (F === 'MG' && n >= 10) return NA('Multigrado no lleva Remediación de 10.º y 11.º');
       if (!subjRe) return [{ label: '', course: null, cands: [], nd: true }];
       return [pick('', t => /remedia/.test(t) && subjRe.test(t), true)];
     }
@@ -3505,16 +3506,17 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
       // 2.º grado: solo «Ciencias Grado 2 F2, F3» en F2 y F3 (sin IA); F1 se archiva y MG queda aún no disponible
       // Fase 1 no lleva Ciencias de 2.º a 9.º: en esta vista solo se informa «No se asigna» (archivar queda en la pestaña «Archivar clases»)
       if (F === 'F1' && n <= 9) return NA('Fase 1 no lleva Ciencias de 2.º a 9.º');
+      if (F === 'MG' && n <= 9) return NA('Multigrado no lleva Ciencias de 2.º a 9.º');
       if (n <= 2) return [pick('Ciencias', cie[1])];
       const L = n <= 9 ? [cie, ia] : [ia, ...sci];
       return L.map(([label, test]) => pick(label, test));
     }
     if (subjRe && /refuerzo/.test(tipo)) {
-      if (low && n >= 3 && !(F === 'F1' && n >= 10)) return NA(`En ${lowTxt} no se asigna Refuerzo de 3.º a ${F === 'F1' ? '9.º' : '11.º'}`);
+      if (low && n >= 3 && !(F === 'F1' && n >= 10)) return NA(`En ${lowTxt} no se asigna Refuerzo de 3.º a 9.º`);
       return [pick('', t => /refuerzo/.test(t) && subjRe.test(t) && !/remedia|pensamiento/.test(t))];
     }
     if (subjRe) {
-      if (low && n >= 3 && !(F === 'F1' && n >= 10)) return NA(`En ${lowTxt}, de 3.º a ${F === 'F1' ? '9.º' : '11.º'} solo se asigna Remediación (no lleva ${sk})`);
+      if (low && n >= 3 && !(F === 'F1' && n >= 10)) return NA(`En ${lowTxt}, de 3.º a 9.º solo se asigna Remediación (no lleva ${sk})`);
       return [pick('', t => subjRe.test(t) && !/refuerzo|remedia|pensamiento|desarrollo/.test(t) && !/^qa\b/.test(t))];
     }
     return [{ label: '', ...simPickCourse(cat, p, suf) }];
