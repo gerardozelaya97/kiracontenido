@@ -1,4 +1,4 @@
-/* Revisor de CE · Kira  — versión 1.28.11
+/* Revisor de CE · Kira  — versión 1.28.14
    Úsalo estando en app.kira-learning.com: como marcador o pegándolo en la Consola (F12).
    Toma tu sesión automáticamente; no hace falta copiar ningún token.
    Revisar = solo lectura. Asignar (todo, por escuela o por clase) = siempre pide confirmación.
@@ -941,7 +941,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
 </style>
 <div class="back"></div>
 <div class="win">
-  <div class="top"><h1>Revisor Kira Contenido <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.11</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
+  <div class="top"><h1>Revisor Kira Contenido <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.14</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
   <div id="slowbar" class="hidden" style="background:#fdf0d9;color:#9a5b00;border-bottom:1px solid #f0d9a8;padding:9px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline"><b style="white-space:nowrap">⚠ Kira está lento.</b><span>Puede que estemos presentando retraso en Revisor Kira Contenido.</span><span id="slowinfo" class="hint" style="margin:0;flex-basis:100%"></span></div>
   <div class="dlgback hidden" id="orgdlg"><div class="dlg" style="max-width:min(1100px,96vw);width:100%"><h3>Códigos que aparecen en varias escuelas</h3><div class="c" id="orgdlgC" style="max-height:65vh;overflow:auto"></div><div class="f"><button id="orgdlgX" class="p">Cerrar</button></div></div></div>
   <div class="dlgback hidden" id="dlg"><div class="dlg"><h3 id="dlgT">Confirmar asignación</h3><div class="c" id="dlgC"></div><div class="f" id="dlgF"></div></div></div>
@@ -1073,11 +1073,12 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
           <div class="s"><label class="l">Estado</label><select id="bcst" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"><option value="ACTIVE">Activo</option><option value="ARCHIVED">Archivado</option><option value="ALL">Todos</option></select></div>
           <div class="s" style="flex:1;min-width:200px"><label class="l">Códigos de escuela (opcional)</label><input id="bccodes" placeholder="12524, 10096" style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid var(--line);border-radius:20px;font:inherit;background:var(--panel);color:inherit"></div>
           <div class="s"><button id="bcgo" class="p">Buscar</button></div><div class="s"><button id="bcall" class="bcall"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Cargar todas las clases</button></div></div>
+        <div style="margin-top:8px"><label style="font-size:13px;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="bcasg"> <b>Incluir contenido asignado</b> <span class="hint" style="margin:0">(más lento: consulta en Kira los cursos de cada clase)</span></label></div>
         <div id="bcmsg" class="msg"></div>
         <div id="bcview" class="hidden" style="margin-top:8px">
           <div class="row" style="align-items:center;justify-content:space-between"><div class="s"><span id="bcpag" class="hint"></span></div>
             <div class="s"><button id="bcprev">‹</button> <button id="bcnext">›</button> <button id="bcdl" class="p">Exportar CSV</button> <button id="bcstop" class="hidden">Detener</button></div></div>
-          <div class="aywrap"><table id="bctable" data-nocf="1"><thead><tr><th>Clase</th><th>Estado</th><th>Escuela</th><th>Organización</th><th>Código de escuela</th><th>Nivel de grado</th><th>Asignatura</th><th>Sección</th><th>Bloque</th><th>Maestros</th><th class="n">Estudiantes</th><th class="n">Tareas</th><th>Tipo de clase</th><th class="n">Año escolar</th></tr><tr class="bcf"><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th></tr></thead><tbody id="bcbody"></tbody></table></div>
+          <div class="aywrap"><table id="bctable" data-nocf="1"><thead><tr><th>Clase</th><th>Estado</th><th>Escuela</th><th>Organización</th><th>Código de escuela</th><th>Nivel de grado</th><th>Asignatura</th><th>Sección</th><th>Turno (bloque)</th><th>Maestros</th><th class="n">Estudiantes</th><th style="min-width:220px">Contenido asignado</th><th class="n">Cursos</th><th>Tipo de clase</th><th class="n">Año escolar</th></tr><tr class="bcf"><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th><th><input placeholder="Filtrar…"></th></tr></thead><tbody id="bcbody"></tbody></table></div>
         </div>
       </div>
       <div id="t-rf" class="hidden">
@@ -3266,21 +3267,35 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
   // ---------- Buscar clases (como la página «Clases» de Kira: búsqueda, estado, escuelas, filtros por columna y CSV de todo el resultado) ----------
   const BC = { q: null, cursors: [null], page: 0, items: [], hasMore: false, stop: false };
   const bcTipo = x => x.classType || (() => { const t = cn(partsOfClass(x).tipo); return /refuerzo/.test(t) ? 'Refuerzo' : /remedia/.test(t) ? 'Remediación' : /^clases?$/.test(t) ? 'Clase' : /^regular$/.test(t) ? 'Regular' : ''; })();
-  const bcCols = [['Clase', x => x.name || ''], ['Estado', x => x.archived ? 'Archivado' : 'Activo'], ['Escuela', x => x.schoolName || ''], ['Organización', x => x.parentOrgName || x.orgName || ''], ['Código de escuela', x => x.schoolCode || ''], ['Nivel de grado', x => x.gradeLevel || ''], ['Asignatura', x => ({ MATHEMATICS: 'Matemáticas', ENGLISH_LANGUAGE_ARTS: 'Lenguaje', SCIENCE: 'Ciencia' })[x.subject] || x.subject || cmSubj(x.name)], ['Sección', x => x.section || ''], ['Bloque', x => x.scheduleBlock || ''], ['Maestros', x => x.primaryTeacherName || ''], ['Estudiantes', x => x.studentsCount ?? ''], ['Tareas', x => x.assignmentsCount ?? ''], ['Tipo de clase', bcTipo], ['Año escolar', x => x.schoolYear ?? '']];
+  const bcCols = [['Clase', x => x.name || ''], ['Estado', x => x.archived ? 'Archivado' : 'Activo'], ['Escuela', x => x.schoolName || ''], ['Organización', x => x.parentOrgName || x.orgName || ''], ['Código de escuela', x => x.schoolCode || ''], ['Nivel de grado', x => x.gradeLevel || ''], ['Asignatura', x => ({ MATHEMATICS: 'Matemáticas', ENGLISH_LANGUAGE_ARTS: 'Lenguaje', SCIENCE: 'Ciencia' })[x.subject] || x.subject || cmSubj(x.name)], ['Sección', x => x.section || ''], ['Turno (bloque)', x => x.scheduleBlock || ''], ['Maestros', x => x.primaryTeacherName || ''], ['Estudiantes', x => x.studentsCount ?? ''], ['Contenido asignado', x => { const a = BC.asg && BC.asg.get(x.classId); return a ? a.join(' | ') : ''; }], ['Cursos', x => { const a = BC.asg && BC.asg.get(x.classId); return a ? a.length : ''; }], ['Tipo de clase', bcTipo], ['Año escolar', x => x.schoolYear ?? '']];
   const bcParams = (q, extra) => { const p = [['archivedFilter', q.st], ['sortField', 'CREATED_AT'], ['sortDirection', 'DESC']]; if (q.term) p.push(['searchTerm', q.term]); q.ids.forEach(id => p.push(['schoolIds[]', id])); return p.concat(extra || []); };
   const bcFilt = () => $$('.bcf input').map(i => i.value.trim());
-  const bcPass = (x, f) => f.every((v, i) => !v || cfTest(/^\d+$/.test(v) && [10, 11, 13].includes(i) ? '=' + v : v, String(bcCols[i][1](x))));
+  const bcPass = (x, f) => f.every((v, i) => !v || cfTest(/^\d+$/.test(v) && [10, 12, 14].includes(i) ? '=' + v : v, String(bcCols[i][1](x))));
   // Con filtros de columna se filtra sobre TODO el resultado (se cargan todas las clases una vez, por lotes)
-  const bcRow = x => `<tr>${bcCols.map(([h, g], i) => { const v = g(x); return i === 1 ? `<td class="w1"><span class="pill ${x.archived ? 'p-gray' : 'p-ok'}">● ${esc(v)}</span></td>` : `<td${[10, 11, 13].includes(i) ? ' class="n"' : i === 0 || i === 2 ? ' style="min-width:240px"' : i === 4 ? ' class="w1 mono"' : ' class="w1"'}>${esc(v)}</td>`; }).join('')}</tr>`;
+  const bcRow = x => `<tr>${bcCols.map(([h, g], i) => { const v = g(x); if (i === 11) { const a = BC.asg && BC.asg.get(x.classId); return `<td style="min-width:220px">${!a ? '<span class="hint" style="margin:0">—</span>' : a.length ? a.map(esc).join('<br>') : '<span class="pill p-gray">Sin contenido</span>'}</td>`; } return i === 1 ? `<td class="w1"><span class="pill ${x.archived ? 'p-gray' : 'p-ok'}">● ${esc(v)}</span></td>` : `<td${[10, 12, 14].includes(i) ? ' class="n"' : i === 0 || i === 2 ? ' style="min-width:240px"' : i === 4 ? ' class="w1 mono"' : ' class="w1"'}>${esc(v)}</td>`; }).join('')}</tr>`;
+  // Contenido asignado (opcional): cursos de cada clase, 25 clases por consulta; se guarda por classId
+  BC.asg = new Map();
+  async function bcAsgLoad(rows, label) {
+    const ids = [...new Set(rows.map(x => x.classId).filter(id => id && !BC.asg.has(id)))]; if (!ids.length) return 0;
+    const lots = []; for (let i = 0; i < ids.length; i += 25) lots.push(ids.slice(i, i + 25));
+    let k = 0, done = 0;
+    const w = async () => { while (k < lots.length && !BC.stop) { const part = lots[k++];
+      const d = await apiSend('POST', '/kira-assignment/v2/assigned-resources-for-classes', { classIds: part, organizationId: ORG });
+      const m = new Map(part.map(id => [id, []])); for (const it of (d && d.items) || []) if (m.has(it.classId)) m.get(it.classId).push(String(it.title || '').trim());
+      m.forEach((v, id) => BC.asg.set(id, v)); done++; if (label && lots.length > 2) msg($('#bcmsg'), `${label}… ${done}/${lots.length} lotes de 25 clases`); } };
+    await Promise.all(Array.from({ length: Math.min(6, nW(), lots.length) }, w)); return ids.length; }
+  let bcAsgBusy = false;
+  const bcAsgVisible = rows => { if (!$('#bcasg').checked || bcAsgBusy) return; const need = rows.filter(x => !BC.asg.has(x.classId)); if (!need.length) return;
+    bcAsgBusy = true; bcAsgLoad(need).then(() => { bcAsgBusy = false; bcDraw(); }).catch(e => { bcAsgBusy = false; msg($('#bcmsg'), 'Error al leer el contenido asignado: ' + e.message, 'bad'); }); };
   const bcDraw = () => { const f = bcFilt();
     if (f.some(Boolean)) {
       if (!BC.full) { $('#bcbody').innerHTML = `<tr><td colspan="${bcCols.length}" class="hint">Cargando todas las clases del resultado para filtrar…</td></tr>`; $('#bcpag').textContent = ''; $('#bcprev').disabled = $('#bcnext').disabled = true; bcEnsureFull(); return; }
       const L = BC.full.filter(x => bcPass(x, f)), pg = Math.min(BC.fpage || 0, Math.max(0, Math.ceil(L.length / BC.size) - 1)); BC.fpage = pg;
       const part = L.slice(pg * BC.size, pg * BC.size + BC.size);
-      $('#bcbody').innerHTML = part.map(bcRow).join('') || `<tr><td colspan="${bcCols.length}" class="hint">Ninguna clase cumple tus filtros</td></tr>`;
+      bcAsgVisible(part); $('#bcbody').innerHTML = part.map(bcRow).join('') || `<tr><td colspan="${bcCols.length}" class="hint">Ninguna clase cumple tus filtros</td></tr>`;
       $('#bcpag').textContent = L.length ? `Mostrando ${pg * BC.size + 1}-${pg * BC.size + part.length} de ${L.length.toLocaleString()} con tus filtros (de ${BC.full.length.toLocaleString()} en total)` : `0 de ${BC.full.length.toLocaleString()} con tus filtros`;
       $('#bcprev').disabled = pg === 0; $('#bcnext').disabled = (pg + 1) * BC.size >= L.length; return; }
-    const L = BC.items;
+    const L = BC.items; bcAsgVisible(L);
     $('#bcbody').innerHTML = L.map(bcRow).join('') || `<tr><td colspan="${bcCols.length}" class="hint">Sin resultados</td></tr>`;
     const a = BC.page * BC.size + 1; $('#bcpag').textContent = BC.items.length ? `Mostrando ${a}-${a + BC.items.length - 1}${BC.total != null ? ' de ' + BC.total.toLocaleString() : ''}` : 'Sin resultados';
     $('#bcprev').disabled = BC.page === 0; $('#bcnext').disabled = !BC.hasMore; };
@@ -3315,6 +3330,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
   $('#bcnext').onclick = async () => { if (bcFmode()) { BC.fpage = (BC.fpage || 0) + 1; return bcDraw(); } if (BC.hasMore) { BC.page++; await bcLoad(); } };
   let bcT = null; $$('.bcf input').forEach(i => i.oninput = () => { BC.fpage = 0; clearTimeout(bcT); bcT = setTimeout(bcDraw, 350); });
   $('#bcstop').onclick = () => { BC.stop = true; };
+  $('#bcasg').onchange = () => { if (BC.q) bcDraw(); };
   // CSV de TODO el resultado, por LOTES en paralelo: la búsqueda se parte en grupos de escuelas (cada grupo con su propia
   // fila de páginas) y se piden pocos grupos a la vez. Mismas consultas que la página «Clases» de Kira, solo repartidas.
   const BCS = new Map(); // escuelas por organización (30 min)
@@ -3356,6 +3372,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
     const save = (all, extra) => { const out = all.filter(x => bcPass(x, f)); arSave([bcCols.map(c => c[0]).concat(['classId'])].concat(out.map(x => bcCols.map(c => c[1](x)).concat([x.classId]))), nm + (extra || '')); return out; };
     try { let all, lots = 0, stopped = false;
       if (BC.full) all = BC.full; else if (BC.fullP) { await BC.fullP; all = BC.full || []; } else { const r = await bcFetchAll(BC.q, 'Descargando por lotes'); all = r.all; lots = r.lots; stopped = r.stopped; }
+      if ($('#bcasg').checked && !stopped) { const pre = all.filter(x => bcPass(x, f)); await bcAsgLoad(pre, 'Leyendo el contenido asignado'); if (BC.stop) stopped = true; }
       const out = save(all, stopped ? '_parcial' : '');
       msg($('#bcmsg'), `${stopped ? 'Detenido (CSV parcial): ' : ''}CSV con ${out.length.toLocaleString()} clases de ${new Set(out.map(x => x.schoolId || x.schoolCode)).size.toLocaleString()} escuelas` + (BC.total != null && !stopped && all.length !== BC.total ? ` · ojo: Kira decía ${BC.total.toLocaleString()} y se leyeron ${all.length.toLocaleString()}` : '') + (lots ? ` · ${lots} lotes` : '') + MT(), stopped ? 'warn' : 'ok');
     } catch (e) { const out = e.partial && e.partial.length ? save(e.partial, '_parcial') : []; msg($('#bcmsg'), 'Error al descargar: ' + e.message + (out.length ? ' (se guardó lo leído hasta ahora)' : ''), 'bad'); }
@@ -3503,11 +3520,11 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
       const cie = ['Ciencias', t => /\bciencia/.test(t) && !/quimic|fisic|biolog|remedia|refuerzo|\bia\b|inteligencia/.test(t)];
       const sci = [['Química', t => /quimic/.test(t) && !/remedia|refuerzo/.test(t)], ['Física', t => /fisic/.test(t) && !/remedia|refuerzo/.test(t)], ['Biología', t => /biolog/.test(t) && !/remedia|refuerzo/.test(t)]];
       // Trimestre 1 2027: 2.º grado ya no lleva Ciencias ni IA. Fase 1 bachillerato (10.º y 11.º) SÍ lleva IA, Química, Física y Biología
-      // 2.º grado: solo «Ciencias Grado 2 F2, F3» en F2 y F3 (sin IA); F1 se archiva y MG queda aún no disponible
+      // 2.º grado: «Ciencias Grado 2 F2, F3» + «IA 2-3 F2 y F3» en F2 y F3; F1 se archiva y MG queda aún no disponible
       // Fase 1 no lleva Ciencias de 2.º a 9.º: en esta vista solo se informa «No se asigna» (archivar queda en la pestaña «Archivar clases»)
       if (F === 'F1' && n <= 9) return NA('Fase 1 no lleva Ciencias de 2.º a 9.º');
       if (F === 'MG' && n <= 9) return NA('Multigrado no lleva Ciencias de 2.º a 9.º');
-      if (n <= 2) return [pick('Ciencias', cie[1])];
+      if (n <= 2) return [cie, ia].map(([label, test]) => pick(label, test)); // 2.º en F2 y F3: Ciencias Grado 2 + IA 2-3
       const L = n <= 9 ? [cie, ia] : [ia, ...sci];
       return L.map(([label, test]) => pick(label, test));
     }
