@@ -1,4 +1,4 @@
-/* Revisor de CE · Kira  — versión 1.28.15
+/* Revisor de CE · Kira  — versión 1.28.16
    Úsalo estando en app.kira-learning.com: como marcador o pegándolo en la Consola (F12).
    Toma tu sesión automáticamente; no hace falta copiar ningún token.
    Revisar = solo lectura. Asignar (todo, por escuela o por clase) = siempre pide confirmación.
@@ -941,7 +941,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
 </style>
 <div class="back"></div>
 <div class="win">
-  <div class="top"><h1>Revisor Kira Contenido <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.15</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
+  <div class="top"><h1>Revisor Kira Contenido <span style="font-size:12px;color:var(--muted);font-weight:500">versión 1.28.16</span></h1><span class="safe">Revisar es solo lectura · Asignar pide confirmación</span><span id="kstat" class="pill p-gray" title="Tiempo promedio de respuesta de Kira">Kira: midiendo…</span><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px" title="Si un código existe en varias organizaciones, usar solo esta">Organización <select id="orgsel" style="font-size:12px;max-width:170px"><option value="">Todas</option></select></label><label style="font-size:12px;display:inline-flex;align-items:center;gap:3px" title="No usar escuelas que no tienen código y solo lo llevan en el nombre"><input type="checkbox" id="orgcode"> Solo con código</label><button id="orgbtn" class="hidden" title="Códigos que aparecen en varias escuelas u organizaciones">CE en varias organizaciones (0)</button><button id="clear" title="Borra el texto escrito en los campos de códigos y nombres">Limpiar</button><button id="refresh" title="Detiene consultas trabadas y vuelve a cargar el revisor con datos nuevos de Kira, sin cerrarlo">Refrescar</button><button id="close">Cerrar</button></div>
   <div id="slowbar" class="hidden" style="background:#fdf0d9;color:#9a5b00;border-bottom:1px solid #f0d9a8;padding:9px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline"><b style="white-space:nowrap">⚠ Kira está lento.</b><span>Puede que estemos presentando retraso en Revisor Kira Contenido.</span><span id="slowinfo" class="hint" style="margin:0;flex-basis:100%"></span></div>
   <div class="dlgback hidden" id="orgdlg"><div class="dlg" style="max-width:min(1100px,96vw);width:100%"><h3>Códigos que aparecen en varias escuelas</h3><div class="c" id="orgdlgC" style="max-height:65vh;overflow:auto"></div><div class="f"><button id="orgdlgX" class="p">Cerrar</button></div></div></div>
   <div class="dlgback hidden" id="dlg"><div class="dlg"><h3 id="dlgT">Confirmar asignación</h3><div class="c" id="dlgC"></div><div class="f" id="dlgF"></div></div></div>
@@ -3338,8 +3338,8 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
     const c = BCS.get(org); if (c && Date.now() - c.at < 30 * 60 * 1000) return c.list;
     const first = await apiGet(`/org/${org}/schools`, [['pageSize', '100'], ['page', '0']]); const total = +(first && first.totalSchools) || 0, pages = Math.max(1, Math.ceil(total / 100));
     const out = [...((first && first.schools) || [])]; let nx = 1;
-    const w = async () => { while (nx < pages) { const pg = nx++; const d = await apiGet(`/org/${org}/schools`, [['pageSize', '100'], ['page', String(pg)]]); out.push(...((d && d.schools) || [])); msg($('#bcmsg'), `Preparando lotes: leyendo escuelas… ${Math.min(out.length, total)}/${total}`); } };
-    await Promise.all(Array.from({ length: 4 }, w));
+    // Página por página, en orden (en paralelo Kira puede cambiar el orden entre páginas y se perdían escuelas)
+    for (let pg = 1; pg < pages; pg++) { const d = await apiGet(`/org/${org}/schools`, [['pageSize', '100'], ['page', String(pg)]]); out.push(...((d && d.schools) || [])); msg($('#bcmsg'), `Preparando lotes: leyendo escuelas… ${Math.min(out.length, total)}/${total}`); }
     const seen = new Set(), list = out.filter(x => !seen.has(x.schoolId) && seen.add(x.schoolId)); BCS.set(org, { at: Date.now(), list }); return list;
   }
   // Todas las clases del resultado, por LOTES de escuelas en paralelo (máx. 6 lotes a la vez; 3 si Kira está lenta)
@@ -3356,7 +3356,15 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
         for (const x of (d && d.items) || []) if (!byId.has(x.classId)) byId.set(x.classId, x);
         show(); if (!d || !d.hasMore || !d.nextCursor) break; c2 = d.nextCursor; }
       done++; show(); } };
-    try { await Promise.all(Array.from({ length: Math.min(W, lots.length) }, w)); } catch (e) { e.partial = [...byId.values()]; throw e; }
+    try { await Promise.all(Array.from({ length: Math.min(W, lots.length) }, w));
+      // Si faltan clases respecto al total de Kira: pasada extra por TODAS las clases (sin filtrar por escuela) para completar las que faltaron
+      if (!q.ids.length && BC.total != null && byId.size < BC.total && !BC.stop) { const antes = byId.size; let c3 = null;
+        for (let g = 0; g < 5000 && !BC.stop && byId.size < BC.total; g++) { const d = await apiGet(`/org/${q.org}/classes/picker`, bcParams({ ...q, ids: [] }, [['limit', '100']].concat(c3 ? [['cursor', c3]] : []))); pages++;
+          for (const x of (d && d.items) || []) if (!byId.has(x.classId)) byId.set(x.classId, x);
+          msg($('#bcmsg'), `Completando las clases que faltaron… ${byId.size.toLocaleString()} de ${BC.total.toLocaleString()} (se recuperaron ${(byId.size - antes).toLocaleString()})`);
+          if (!d || !d.hasMore || !d.nextCursor) break; c3 = d.nextCursor; }
+        BC.recup = byId.size - antes; } else BC.recup = 0;
+    } catch (e) { e.partial = [...byId.values()]; throw e; }
     const all = [...byId.values()]; all.sort((a, b) => String(a.schoolCode || '').localeCompare(String(b.schoolCode || ''), 'es', { numeric: true }) || String(a.name || '').localeCompare(String(b.name || ''), 'es', { numeric: true }));
     return { all, lots: lots.length, stopped: BC.stop };
   }
@@ -3374,7 +3382,7 @@ button.warn{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
       if (BC.full) all = BC.full; else if (BC.fullP) { await BC.fullP; all = BC.full || []; } else { const r = await bcFetchAll(BC.q, 'Descargando por lotes'); all = r.all; lots = r.lots; stopped = r.stopped; }
       if ($('#bcasg').checked && !stopped) { const pre = all.filter(x => bcPass(x, f)); await bcAsgLoad(pre, 'Leyendo el contenido asignado'); if (BC.stop) stopped = true; }
       const out = save(all, stopped ? '_parcial' : '');
-      msg($('#bcmsg'), `${stopped ? 'Detenido (CSV parcial): ' : ''}CSV con ${out.length.toLocaleString()} clases de ${new Set(out.map(x => x.schoolId || x.schoolCode)).size.toLocaleString()} escuelas` + (BC.total != null && !stopped && all.length !== BC.total ? ` · ojo: Kira decía ${BC.total.toLocaleString()} y se leyeron ${all.length.toLocaleString()}` : '') + (lots ? ` · ${lots} lotes` : '') + MT(), stopped ? 'warn' : 'ok');
+      msg($('#bcmsg'), `${stopped ? 'Detenido (CSV parcial): ' : ''}CSV con ${out.length.toLocaleString()} clases de ${new Set(out.map(x => x.schoolId || x.schoolCode)).size.toLocaleString()} escuelas` + (BC.total != null && !stopped && all.length !== BC.total ? ` · ojo: Kira decía ${BC.total.toLocaleString()} y se leyeron ${all.length.toLocaleString()}` : '') + (lots ? ` · ${lots} lotes` : '') + (BC.recup ? ` · se completaron ${BC.recup.toLocaleString()} clases que faltaban` : '') + MT(), stopped ? 'warn' : 'ok');
     } catch (e) { const out = e.partial && e.partial.length ? save(e.partial, '_parcial') : []; msg($('#bcmsg'), 'Error al descargar: ' + e.message + (out.length ? ' (se guardó lo leído hasta ahora)' : ''), 'bad'); }
     $('#bcdl').disabled = false; $('#bcstop').classList.add('hidden'); };
   // ---------- Simulación de asignación (integra el «Simulador de asignación» 1.11) ----------
